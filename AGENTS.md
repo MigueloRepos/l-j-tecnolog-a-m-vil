@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- WhatsApp number and link building live only in src/config/whatsapp.ts; every CTA uses buildWhatsAppLink so the number is configured in one place.
+- Catalogue and site copy live in src/data/*; components only present them, so a future admin/API can replace the data files.
+- Never show invented prices, stock, testimonials or terms; products show "Consultar disponibilidad".

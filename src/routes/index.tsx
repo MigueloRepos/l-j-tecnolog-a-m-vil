@@ -1,23 +1,55 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import type { CategoryId } from "@/data/catalog";
+import { AnnouncementStrip, Header } from "@/components/landing/Header";
+import { Hero } from "@/components/landing/Hero";
+import {
+  AccessoriesShowcase, BrandStrip, Catalogue, Categories, ClosingCta, Faq, FeaturedPhones, FloatingWhatsApp, Footer, ValueProposition,
+} from "@/components/landing/Sections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "L&J Expertos en Telefonía Celular | Smartphones y accesorios";
+const description = "Smartphones y accesorios de las marcas líderes con asesoría personalizada por WhatsApp y orientación para clientes internacionales.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [category, setCategory] = useState<CategoryId | "all">("all");
+  const [query, setQuery] = useState("");
+  const selectCategory = (id: CategoryId) => {
+    setCategory(id);
+    setQuery("");
+    document.getElementById("catalogo")?.scrollIntoView({ block: "start" });
+  };
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Saltar al contenido</a>
+      <AnnouncementStrip />
+      <Header />
+      <main id="contenido">
+        <Hero />
+        <Categories onSelect={selectCategory} />
+        <FeaturedPhones />
+        <Catalogue category={category} setCategory={setCategory} query={query} setQuery={setQuery} />
+        <AccessoriesShowcase />
+        <BrandStrip />
+        <ValueProposition />
+        <Faq />
+        <ClosingCta />
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
+    </>
   );
 }
